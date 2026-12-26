@@ -1,0 +1,5 @@
+public/
+static/play/
+demos/target/
+demos/.cache/
+.DS_Store

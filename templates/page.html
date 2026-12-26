@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.title }} · {{ config.title }}{% endblock title %}
+{% block description %}{{ page.description | default(value=config.description) }}{% endblock description %}
+
+{% block content %}
+<article>
+  <h1>{{ page.title }}</h1>
+  <p class="meta">
+    {% if page.date %}<time datetime="{{ page.date }}">{{ page.date | date(format="%B %d, %Y") }}</time>{% endif %}
+    {% if page.taxonomies.tags %}
+      · {% for tag in page.taxonomies.tags %}<a class="tag" href="{{ get_taxonomy_url(kind='tags', name=tag) }}">#{{ tag }}</a> {% endfor %}
+    {% endif %}
+    {% if page.extra.repo %} · <a href="{{ page.extra.repo }}">Source on GitHub</a>{% endif %}
+  </p>
+  {{ page.content | safe }}
+</article>
+{% endblock content %}

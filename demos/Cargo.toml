@@ -1,0 +1,10 @@
+# Cargo workspace for all Rust demos.
+# ./new-demo.sh rust <name> adds new demos to `members` for you.
+[workspace]
+resolver = "2"
+members = [
+]
+
+[profile.release]
+opt-level = 3
+lto = true

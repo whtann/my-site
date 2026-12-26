@@ -1,0 +1,8 @@
+{#- Embed a demo in any post:  {{ demo(name="my-sim") }}  or  {{ demo(name="my-sim", height=600) }} -#}
+<figure class="demo-embed">
+  <iframe src="{{ get_url(path='play/' ~ name) }}/" height="{{ height | default(value=480) }}" loading="lazy" title="{{ name }} demo" allowfullscreen></iframe>
+  <figcaption>
+    <a href="{{ get_url(path='play/' ~ name) }}/">Open fullscreen ↗</a>
+    · <a href="{{ get_url(path='demos/' ~ name) }}">About this demo</a>
+  </figcaption>
+</figure>

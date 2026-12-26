@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ config.title }}{% endblock title %}</title>
+  <meta name="description" content="{% block description %}{{ config.description }}{% endblock description %}">
+  <link rel="stylesheet" href="{{ get_url(path='style.css') }}">
+  <link rel="alternate" type="application/atom+xml" title="{{ config.title }}" href="{{ get_url(path='atom.xml', trailing_slash=false) }}">
+</head>
+<body>
+  <header class="site-header">
+    {#- The path of the page being viewed, e.g. "/" or "/blog/my-post/". Used to mark the current nav link. -#}
+    {%- set here = current_path | default(value="") -%}
+    <a class="site-title{% if here == '/' %} active{% endif %}" href="{{ config.base_url }}"{% if here == '/' %} aria-current="page"{% endif %}>Home</a>
+    <nav>
+      <a href="{{ get_url(path='@/blog/_index.md') }}"{% if here is starting_with("/blog/") %} class="active" aria-current="page"{% endif %}>Blog</a>
+      <a href="{{ get_url(path='@/projects/_index.md') }}"{% if here is starting_with("/projects/") %} class="active" aria-current="page"{% endif %}>Projects</a>
+      <a href="{{ get_url(path='@/demos/_index.md') }}"{% if here is starting_with("/demos/") %} class="active" aria-current="page"{% endif %}>Demos</a>
+      <a href="{{ get_url(path='@/about.md') }}"{% if here is starting_with("/about/") %} class="active" aria-current="page"{% endif %}>About</a>
+      <a href="{{ config.extra.github }}">GitHub</a>
+    </nav>
+  </header>
+  <main>
+    {% block content %}{% endblock content %}
+  </main>
+  <footer>
+    <p>© {{ now() | date(format="%Y") }} {{ config.extra.author }} · <a href="{{ get_url(path='atom.xml', trailing_slash=false) }}">RSS</a></p>
+  </footer>
+</body>
+</html>

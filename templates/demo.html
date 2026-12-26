@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.title }} · Demos · {{ config.title }}{% endblock title %}
+{% block description %}{{ page.description | default(value=config.description) }}{% endblock description %}
+
+{% block content %}
+<article>
+  <h1>{{ page.title }}</h1>
+  <p class="meta">
+    {% if page.extra.lang %}<span class="tag">{{ page.extra.lang }}</span> · {% endif %}
+    <a href="{{ get_url(path='play/' ~ page.extra.demo) }}/">Open fullscreen ↗</a>
+    {% if page.extra.source %} · <a href="{{ page.extra.source }}">Source</a>{% endif %}
+  </p>
+  <figure class="demo-embed demo-large">
+    <iframe src="{{ get_url(path='play/' ~ page.extra.demo) }}/" title="{{ page.title }}" allowfullscreen></iframe>
+  </figure>
+  {{ page.content | safe }}
+</article>
+{% endblock content %}

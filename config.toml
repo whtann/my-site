@@ -1,0 +1,18 @@
+# Change base_url to your real domain before deploying.
+base_url = "https://samp1e.dev"
+title = "Project Display Page"
+description = "Notes, posts, and projects."
+
+compile_sass = false
+build_search_index = false
+
+# RSS/Atom feed at /atom.xml
+generate_feeds = true
+
+taxonomies = [
+    { name = "tags" },
+]
+
+[extra]
+author = "William Harrison Tann"
+github = "https://github.com/whtann"

@@ -1,0 +1,68 @@
+:root {
+  --bg: #fdfcfa;
+  --fg: #1f1f1f;
+  --muted: #6b6b6b;
+  --accent: #b7410e; /* rust */
+  --code-bg: #f2efea;
+  --border: #e4e0d9;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16161a;
+    --fg: #e8e6e3;
+    --muted: #9a9a9a;
+    --accent: #f0864a;
+    --code-bg: #222228;
+    --border: #2e2e35;
+  }
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0 auto;
+  max-width: 42rem;
+  padding: 2rem 1.25rem 4rem;
+  background: var(--bg);
+  color: var(--fg);
+  font: 17px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+
+.site-header {
+  display: flex; flex-wrap: wrap; gap: 1rem;
+  justify-content: space-between; align-items: baseline;
+  padding-bottom: 1rem; margin-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+}
+.site-title { font-weight: 700; font-size: 1.2rem; }
+nav a { margin-left: 1rem; }
+nav a:first-child { margin-left: 0; }
+/* The link for the page you're on: plain text color, no underline */
+.site-header a.active { color: var(--fg); text-decoration: none; }
+
+h1, h2, h3 { line-height: 1.25; }
+.meta, time, .desc { color: var(--muted); font-size: 0.9rem; }
+.desc { margin: 0.2rem 0 0; }
+
+.post-list { list-style: none; padding: 0; }
+.post-list li { margin: 0 0 0.9rem; }
+.post-list time { display: inline-block; min-width: 7.5rem; }
+.tag { margin-right: 0.25rem; }
+
+code { background: var(--code-bg); padding: 0.1em 0.35em; border-radius: 4px; font-size: 0.9em; }
+pre { background: var(--code-bg); padding: 1rem; border-radius: 6px; overflow-x: auto; }
+pre code { background: none; padding: 0; }
+
+img, iframe { max-width: 100%; }
+.pager { display: flex; justify-content: space-between; margin-top: 2rem; }
+footer { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; }
+
+/* Demo embeds */
+.demo-embed { margin: 1.5rem 0; }
+.demo-embed iframe {
+  display: block; width: 100%;
+  border: 1px solid var(--border); border-radius: 8px;
+  background: #0f0f16;
+}
+.demo-large iframe { height: min(70vh, 640px); }
+.demo-embed figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.4rem; }

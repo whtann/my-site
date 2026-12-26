@@ -5,6 +5,8 @@ My personal blog and the home for my Rust projects.
 I'm learning Rust, a language I'd never worked with before, and using this
 site to stay consistent and keep a record of my progress.
 
+In full disclosure I did have to consult AI in order to establish a pattern for hosting this site as I was initially unfamiliar with how github actions work, but I'm still committed to keeping projects completely ai free.
+
 ## What's here
 - **Blog:** regular notes on what I'm learning, building and stuck on
 - **Projects:** larger projects, with write-ups and source links

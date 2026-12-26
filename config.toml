@@ -13,6 +13,9 @@ taxonomies = [
     { name = "tags" },
 ]
 
+[markdown.highlighting]
+theme = "catppuccin-mocha"
+
 [extra]
 author = "William Harrison Tann"
 github = "https://github.com/whtann"

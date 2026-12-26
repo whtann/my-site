@@ -25,8 +25,7 @@ Install Zola locally for previews (https://www.getzola.org/documentation/getting
 
 EXAMPLE
 ```bash
-chmod +x new-post.sh            # once
-./new-post.sh "Learning WASM" rust wasm
+.\new-post.ps1 "Learning WASM" rust wasm
 zola serve
 git add . && git commit -m "Post: Learning WASM" && git push
 ```
@@ -75,5 +74,5 @@ description = "One line about it."
 repo = "https://github.com/you/my-project"
 +++
 
-What it is, what you learned.
+What it is, what I learned.
 ```

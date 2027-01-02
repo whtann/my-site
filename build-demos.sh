@@ -24,8 +24,7 @@ for dir in demos/*/; do
   if [ -f "$dir/Cargo.toml" ]; then
     echo "==> Rust demo: $name"
     (cd demos && cargo build --release --target wasm32-unknown-unknown -p "$name")
-    wasm_name="${name//-/_}"   # cargo turns hyphens into underscores
-    cp "demos/target/wasm32-unknown-unknown/release/${wasm_name}.wasm" "$dest/demo.wasm"
+    cp "demos/target/wasm32-unknown-unknown/release/${name}.wasm" "$dest/demo.wasm"
     cp "$dir/index.html" "$dest/"
     if [ ! -f "$CACHE/mq_js_bundle.js" ]; then
       mkdir -p "$CACHE"

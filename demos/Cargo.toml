@@ -3,6 +3,7 @@
 [workspace]
 resolver = "2"
 members = [
+    "hello-user",
 ]
 
 [profile.release]
